@@ -19,11 +19,12 @@ def get_period_len(line: str):
     flag = False
     while not flag:
         for i in range(period):
-            # check that all the elements at period distance are equals or '?' otherwise increment period
+            # check that all the elements at period distance from i are equals or '?' otherwise increment period
             pos_set = set(line[i::period])
             # print(f'{i=} {period=} {line[i::period]=}')
             if len(pos_set) == 1 or (len(pos_set) == 2 and '?' in pos_set):
                 if i == period - 1:
+                    # if we pass the control for all the elements in the period distance than we have our minimim set
                     flag = True
                 continue
             period += 1
